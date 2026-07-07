@@ -60,31 +60,38 @@
   --card-foreground: oklch(0.18 0.01 264);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.18 0.01 264);
-  --primary: oklch(0.54 0.21 267);
+  --primary: oklch(0.6 0.1 183);
   --primary-foreground: oklch(0.99 0 0);
   --secondary: oklch(0.96 0.005 264);
   --secondary-foreground: oklch(0.22 0.01 264);
   --muted: oklch(0.96 0.005 264);
   --muted-foreground: oklch(0.52 0.02 264);
-  --accent: oklch(0.95 0.02 267);
-  --accent-foreground: oklch(0.3 0.12 267);
+  --accent: oklch(0.94 0.035 183);
+  --accent-foreground: oklch(0.34 0.07 185);
   --destructive: oklch(0.58 0.22 27);
   --border: oklch(0.9 0.008 264);
   --input: oklch(0.9 0.008 264);
-  --ring: oklch(0.54 0.21 267);
-  --chart-1: oklch(0.54 0.21 267);
-  --chart-2: oklch(0.6 0.16 200);
+  --ring: oklch(0.6 0.1 183);
+  --chart-1: oklch(0.6 0.1 183);
+  --chart-2: oklch(0.54 0.21 267);
   --chart-3: oklch(0.65 0.18 150);
   --chart-4: oklch(0.7 0.17 85);
   --chart-5: oklch(0.65 0.2 20);
   --sidebar: oklch(0.98 0.003 264);
   --sidebar-foreground: oklch(0.22 0.01 264);
-  --sidebar-primary: oklch(0.54 0.21 267);
+  --sidebar-primary: oklch(0.6 0.1 183);
   --sidebar-primary-foreground: oklch(0.99 0 0);
-  --sidebar-accent: oklch(0.95 0.02 267);
-  --sidebar-accent-foreground: oklch(0.3 0.12 267);
+  --sidebar-accent: oklch(0.94 0.035 183);
+  --sidebar-accent-foreground: oklch(0.34 0.07 185);
   --sidebar-border: oklch(0.9 0.008 264);
-  --sidebar-ring: oklch(0.54 0.21 267);
+  --sidebar-ring: oklch(0.6 0.1 183);
+
+  /* GitHub contribution calendar ramp (level 0 → 4) */
+  --contrib-0: #e4e9f0;
+  --contrib-1: #99f6e4;
+  --contrib-2: #5eead4;
+  --contrib-3: #2dd4bf;
+  --contrib-4: #0d9488;
 }
 
 /* ------------------------------------------------------------------ */
@@ -97,31 +104,178 @@
   --card-foreground: oklch(0.97 0.003 264);
   --popover: oklch(0.185 0.014 265);
   --popover-foreground: oklch(0.97 0.003 264);
-  --primary: oklch(0.64 0.19 267);
-  --primary-foreground: oklch(0.99 0 0);
+  --primary: oklch(0.78 0.12 182);
+  --primary-foreground: oklch(0.16 0.02 210);
   --secondary: oklch(0.25 0.014 265);
   --secondary-foreground: oklch(0.97 0.003 264);
   --muted: oklch(0.24 0.013 265);
   --muted-foreground: oklch(0.72 0.02 264);
-  --accent: oklch(0.28 0.03 267);
-  --accent-foreground: oklch(0.98 0.003 264);
+  --accent: oklch(0.29 0.035 190);
+  --accent-foreground: oklch(0.97 0.01 180);
   --destructive: oklch(0.66 0.2 25);
   --border: oklch(1 0 0 / 9%);
   --input: oklch(1 0 0 / 12%);
-  --ring: oklch(0.64 0.19 267);
-  --chart-1: oklch(0.64 0.19 267);
-  --chart-2: oklch(0.68 0.15 200);
+  --ring: oklch(0.78 0.12 182);
+  --chart-1: oklch(0.78 0.12 182);
+  --chart-2: oklch(0.64 0.19 267);
   --chart-3: oklch(0.7 0.17 150);
   --chart-4: oklch(0.75 0.16 85);
   --chart-5: oklch(0.68 0.2 20);
   --sidebar: oklch(0.17 0.013 265);
   --sidebar-foreground: oklch(0.9 0.006 264);
-  --sidebar-primary: oklch(0.64 0.19 267);
-  --sidebar-primary-foreground: oklch(0.99 0 0);
-  --sidebar-accent: oklch(0.27 0.028 267);
-  --sidebar-accent-foreground: oklch(0.98 0.003 264);
+  --sidebar-primary: oklch(0.78 0.12 182);
+  --sidebar-primary-foreground: oklch(0.16 0.02 210);
+  --sidebar-accent: oklch(0.28 0.03 190);
+  --sidebar-accent-foreground: oklch(0.97 0.01 180);
   --sidebar-border: oklch(1 0 0 / 8%);
-  --sidebar-ring: oklch(0.64 0.19 267);
+  --sidebar-ring: oklch(0.78 0.12 182);
+
+  /* GitHub contribution calendar ramp (level 0 → 4) */
+  --contrib-0: #1f2a37;
+  --contrib-1: #134e4a;
+  --contrib-2: #0f766e;
+  --contrib-3: #14b8a6;
+  --contrib-4: #5eead4;
+}
+
+/* ------------------------------------------------------------------ */
+/* Trial palettes — switch via data-palette on <html> (see            */
+/* PaletteSwitcher). Default (no attribute) is the teal above. Once   */
+/* a palette is chosen, bake it into :root/.dark and delete these.    */
+/* ------------------------------------------------------------------ */
+[data-palette="violet"] {
+  --primary: oklch(0.54 0.22 293);
+  --primary-foreground: oklch(0.99 0 0);
+  --accent: oklch(0.94 0.04 293);
+  --accent-foreground: oklch(0.36 0.14 293);
+  --ring: oklch(0.54 0.22 293);
+  --chart-1: oklch(0.54 0.22 293);
+  --contrib-0: #e7e9f0;
+  --contrib-1: #ddd6fe;
+  --contrib-2: #c4b5fd;
+  --contrib-3: #a78bfa;
+  --contrib-4: #7c3aed;
+}
+.dark[data-palette="violet"] {
+  --primary: oklch(0.71 0.16 293);
+  --primary-foreground: oklch(0.2 0.06 295);
+  --accent: oklch(0.3 0.06 293);
+  --accent-foreground: oklch(0.96 0.02 293);
+  --ring: oklch(0.71 0.16 293);
+  --chart-1: oklch(0.71 0.16 293);
+  --contrib-0: #232a39;
+  --contrib-1: #3b3269;
+  --contrib-2: #5b4a9e;
+  --contrib-3: #8b5cf6;
+  --contrib-4: #c4b5fd;
+}
+
+[data-palette="blue"] {
+  --primary: oklch(0.55 0.18 258);
+  --primary-foreground: oklch(0.99 0 0);
+  --accent: oklch(0.93 0.03 255);
+  --accent-foreground: oklch(0.36 0.12 258);
+  --ring: oklch(0.55 0.18 258);
+  --chart-1: oklch(0.55 0.18 258);
+  --contrib-0: #e7eaf0;
+  --contrib-1: #bfdbfe;
+  --contrib-2: #93c5fd;
+  --contrib-3: #60a5fa;
+  --contrib-4: #2563eb;
+}
+.dark[data-palette="blue"] {
+  --primary: oklch(0.71 0.14 255);
+  --primary-foreground: oklch(0.19 0.05 258);
+  --accent: oklch(0.29 0.05 255);
+  --accent-foreground: oklch(0.96 0.015 255);
+  --ring: oklch(0.71 0.14 255);
+  --chart-1: oklch(0.71 0.14 255);
+  --contrib-0: #1f2a3c;
+  --contrib-1: #1e3a8a;
+  --contrib-2: #1d4ed8;
+  --contrib-3: #3b82f6;
+  --contrib-4: #93c5fd;
+}
+
+[data-palette="emerald"] {
+  --primary: oklch(0.6 0.13 163);
+  --primary-foreground: oklch(0.99 0 0);
+  --accent: oklch(0.95 0.04 166);
+  --accent-foreground: oklch(0.33 0.09 166);
+  --ring: oklch(0.6 0.13 163);
+  --chart-1: oklch(0.6 0.13 163);
+  --contrib-0: #e5eaef;
+  --contrib-1: #a7f3d0;
+  --contrib-2: #6ee7b7;
+  --contrib-3: #34d399;
+  --contrib-4: #059669;
+}
+.dark[data-palette="emerald"] {
+  --primary: oklch(0.77 0.15 163);
+  --primary-foreground: oklch(0.18 0.04 165);
+  --accent: oklch(0.29 0.05 165);
+  --accent-foreground: oklch(0.96 0.02 165);
+  --ring: oklch(0.77 0.15 163);
+  --chart-1: oklch(0.77 0.15 163);
+  --contrib-0: #1e2b33;
+  --contrib-1: #064e3b;
+  --contrib-2: #047857;
+  --contrib-3: #10b981;
+  --contrib-4: #6ee7b7;
+}
+
+[data-palette="amber"] {
+  --primary: oklch(0.67 0.14 65);
+  --primary-foreground: oklch(0.99 0 0);
+  --accent: oklch(0.95 0.05 90);
+  --accent-foreground: oklch(0.42 0.1 70);
+  --ring: oklch(0.67 0.14 65);
+  --chart-1: oklch(0.67 0.14 65);
+  --contrib-0: #ece9e2;
+  --contrib-1: #fde68a;
+  --contrib-2: #fcd34d;
+  --contrib-3: #fbbf24;
+  --contrib-4: #d97706;
+}
+.dark[data-palette="amber"] {
+  --primary: oklch(0.84 0.16 84);
+  --primary-foreground: oklch(0.24 0.06 80);
+  --accent: oklch(0.3 0.05 84);
+  --accent-foreground: oklch(0.97 0.02 84);
+  --ring: oklch(0.84 0.16 84);
+  --chart-1: oklch(0.84 0.16 84);
+  --contrib-0: #2b2a26;
+  --contrib-1: #78350f;
+  --contrib-2: #b45309;
+  --contrib-3: #f59e0b;
+  --contrib-4: #fde68a;
+}
+
+[data-palette="rose"] {
+  --primary: oklch(0.59 0.21 12);
+  --primary-foreground: oklch(0.99 0 0);
+  --accent: oklch(0.94 0.03 12);
+  --accent-foreground: oklch(0.4 0.15 12);
+  --ring: oklch(0.59 0.21 12);
+  --chart-1: oklch(0.59 0.21 12);
+  --contrib-0: #efe7e9;
+  --contrib-1: #fecdd3;
+  --contrib-2: #fda4af;
+  --contrib-3: #fb7185;
+  --contrib-4: #e11d48;
+}
+.dark[data-palette="rose"] {
+  --primary: oklch(0.72 0.17 15);
+  --primary-foreground: oklch(0.21 0.06 15);
+  --accent: oklch(0.3 0.06 15);
+  --accent-foreground: oklch(0.96 0.02 15);
+  --ring: oklch(0.72 0.17 15);
+  --chart-1: oklch(0.72 0.17 15);
+  --contrib-0: #2e2530;
+  --contrib-1: #881337;
+  --contrib-2: #be123c;
+  --contrib-3: #f43f5e;
+  --contrib-4: #fda4af;
 }
 
 @layer base {
@@ -133,5 +287,50 @@
   }
   html {
     @apply font-sans antialiased;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Shiki (home profile card). Dual themes are emitted as CSS vars     */
+/* (`defaultColor: false`), so `.dark` decides which palette applies. */
+/* ------------------------------------------------------------------ */
+.shiki,
+.shiki span {
+  color: var(--shiki-light);
+}
+.dark .shiki,
+.dark .shiki span {
+  color: var(--shiki-dark);
+}
+
+.code-window pre {
+  counter-reset: line;
+}
+.code-window .line {
+  counter-increment: line;
+}
+.code-window .line::before {
+  content: counter(line);
+  display: inline-block;
+  width: 2ch;
+  margin-right: 1.25rem;
+  text-align: right;
+  color: var(--muted-foreground);
+  opacity: 0.55;
+}
+/* Blinking block caret at the end of the snippet */
+.code-window .line:last-child::after {
+  content: "";
+  display: inline-block;
+  width: 0.6ch;
+  height: 1.15em;
+  margin-left: 3px;
+  vertical-align: text-bottom;
+  background: var(--muted-foreground);
+  animation: code-caret 1.1s step-end infinite;
+}
+@keyframes code-caret {
+  50% {
+    opacity: 0;
   }
 }
