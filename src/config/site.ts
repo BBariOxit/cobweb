@@ -18,12 +18,17 @@ export type NavItem = {
 };
 
 export const siteConfig = {
-  /** TODO: replace with your real name / handle. */
-  name: "Your Name",
-  role: "Software Engineer",
+  name: "Phan Thái Bảo",
+  role: "Full-stack Developer",
   description: "Personal portfolio — projects, experience and more.",
-  /** Optional GitHub handle used later by react-github-calendar. */
-  github: "your-github",
+  /** GitHub handle (contribution calendar, project links). */
+  github: "BBariOxit",
+  status: "Available for collaboration",
+  skills: {
+    frontend: ["React", "Next.js", "Tailwind CSS"],
+    backend: ["Node.js", "Express.js"],
+    database: ["PostgreSQL", "MongoDB", "Supabase", "Firebase"],
+  },
 };
 
 export const navItems: NavItem[] = [

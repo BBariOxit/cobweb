@@ -14,31 +14,18 @@ function isActivePath(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-const spring = { type: "spring", stiffness: 380, damping: 36 } as const;
+// Fast, near-critically damped: settles quickly with no visible wobble.
+const spring = { type: "spring", stiffness: 480, damping: 42 } as const;
+// Label reveal: width follows the spring, opacity resolves faster so the
+// text isn't half-transparent while the capsule is still growing.
+const labelTransition = {
+  width: spring,
+  opacity: { duration: 0.12, ease: "easeOut" },
+} as const;
 
 export function AppNavbar() {
   const pathname = usePathname();
   const [hovered, setHovered] = React.useState<string | null>(null);
-  const hoverTimer = React.useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  // Hover intent: only expand after the cursor settles on an item, so
-  // sweeping across the capsule doesn't rapid-fire expand/collapse.
-  const scheduleHover = React.useCallback((href: string) => {
-    if (hoverTimer.current) clearTimeout(hoverTimer.current);
-    hoverTimer.current = setTimeout(() => setHovered(href), 120);
-  }, []);
-
-  const clearHover = React.useCallback(() => {
-    if (hoverTimer.current) clearTimeout(hoverTimer.current);
-    hoverTimer.current = null;
-    setHovered(null);
-  }, []);
-
-  React.useEffect(() => {
-    return () => {
-      if (hoverTimer.current) clearTimeout(hoverTimer.current);
-    };
-  }, []);
 
   return (
     <header className="pointer-events-none sticky top-0 z-50 flex w-full items-center justify-center gap-2 px-4 pt-4 pb-2">
@@ -46,7 +33,7 @@ export function AppNavbar() {
       <nav
         aria-label="Main"
         className="pointer-events-auto flex items-center gap-1 rounded-full border border-border/60 bg-card/85 p-1.5 shadow-lg shadow-black/25 backdrop-blur-md"
-        onMouseLeave={clearHover}
+        onMouseLeave={() => setHovered(null)}
       >
         {navItems.map((item) => {
           const active = isActivePath(pathname, item.href);
@@ -57,9 +44,9 @@ export function AppNavbar() {
               href={item.href}
               aria-current={active ? "page" : undefined}
               aria-label={item.label}
-              onMouseEnter={() => scheduleHover(item.href)}
-              onFocus={() => scheduleHover(item.href)}
-              onBlur={clearHover}
+              onMouseEnter={() => setHovered(item.href)}
+              onFocus={() => setHovered(item.href)}
+              onBlur={() => setHovered(null)}
               className={cn(
                 "relative flex h-10 items-center rounded-full px-2 text-sm font-medium outline-none sm:px-3",
                 "focus-visible:ring-2 focus-visible:ring-ring/60",
@@ -90,7 +77,7 @@ export function AppNavbar() {
                     initial={{ width: 0, opacity: 0 }}
                     animate={{ width: "auto", opacity: 1 }}
                     exit={{ width: 0, opacity: 0 }}
-                    transition={spring}
+                    transition={labelTransition}
                     className="relative overflow-hidden whitespace-nowrap"
                   >
                     {/* Hidden on mobile: capsule stays icon-only below `sm` */}
