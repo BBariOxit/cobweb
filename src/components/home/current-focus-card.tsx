@@ -1,6 +1,6 @@
 export function CurrentFocusCard() {
   return (
-    <div className="group relative flex h-full items-center justify-between gap-6 overflow-hidden rounded-2xl border bg-card p-5 shadow-sm sm:p-6">
+    <div className="group relative flex h-full items-center justify-between gap-6 overflow-hidden rounded-2xl border bg-card p-5 shadow-md sm:p-6">
       <div className="space-y-2.5">
         <p className="font-mono text-xs font-medium tracking-widest text-primary">
           {"// Current Focus"}
@@ -31,7 +31,7 @@ function LayersIcon() {
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden
-      className={`relative size-20 shrink-0 text-primary/60 group-hover:text-primary sm:size-24 ${bounce} group-hover:scale-105 group-hover:-rotate-3`}
+      className={`relative size-20 shrink-0 overflow-visible text-primary/60 group-hover:text-primary sm:size-24 ${bounce} group-hover:scale-105 group-hover:-rotate-3`}
     >
       <path
         className={`${bounce} group-hover:-translate-y-[2px]`}

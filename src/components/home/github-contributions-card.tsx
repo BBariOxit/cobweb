@@ -55,7 +55,7 @@ export function GithubContributionsCard() {
   React.useEffect(() => setMounted(true), []);
 
   return (
-    <div className="rounded-2xl border bg-card p-5 shadow-sm sm:p-6">
+    <div className="rounded-2xl border bg-card p-5 shadow-md sm:p-6">
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
           <GithubMark className="size-5" />
