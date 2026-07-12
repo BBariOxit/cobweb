@@ -11,6 +11,8 @@ const profileCode = `const profile = {
     frontend: [${quoted(siteConfig.skills.frontend)}],
     backend: [${quoted(siteConfig.skills.backend)}],
     database: [${quoted(siteConfig.skills.database)}],
+    devops: [${quoted(siteConfig.skills.devops)}],
+    tools: [${quoted(siteConfig.skills.tools)}],
   },
   status: "${siteConfig.status}",
 };`;
@@ -27,7 +29,7 @@ export async function ProfileCodeCard() {
   });
 
   return (
-    <div className="overflow-hidden rounded-2xl border bg-card shadow-sm">
+    <div className="overflow-hidden rounded-2xl border bg-card shadow-md">
       {/* Title bar with traffic lights */}
       <div className="relative flex items-center border-b px-4 py-3">
         <div className="flex items-center gap-2">

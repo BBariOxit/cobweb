@@ -28,6 +28,23 @@ export const siteConfig = {
     frontend: ["React", "Next.js", "Tailwind CSS"],
     backend: ["Node.js", "Express.js"],
     database: ["PostgreSQL", "MongoDB", "Supabase", "Firebase"],
+    devops: [
+      "VPS Linux",
+      "Cloudflare",
+      "Nginx Reverse Proxy",
+      "Prometheus",
+      "Grafana",
+      "Docker",
+    ],
+    tools: [
+      "GitHub",
+      "Postman",
+      "Clerk",
+      "Cloudinary",
+      "Resend",
+      "Brevo",
+      "WebSocket",
+    ],
   },
 };
 

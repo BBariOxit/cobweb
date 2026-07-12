@@ -59,7 +59,7 @@ export function AppNavbar() {
               {active && (
                 <motion.span
                   layoutId="nav-active-pill"
-                  className="absolute inset-0 rounded-full border border-border/70 bg-accent"
+                  className="absolute inset-0 rounded-full border border-border/70 bg-muted"
                   transition={spring}
                 />
               )}
