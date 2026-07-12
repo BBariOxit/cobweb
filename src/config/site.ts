@@ -31,10 +31,11 @@ export const siteConfig = {
     devops: [
       "VPS Linux",
       "Cloudflare",
+      "CI/CD (GitHub Actions)",
+      "Docker",
       "Nginx Reverse Proxy",
       "Prometheus",
       "Grafana",
-      "Docker",
     ],
     tools: [
       "GitHub",
