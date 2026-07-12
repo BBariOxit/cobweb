@@ -5,8 +5,8 @@ export function CurrentFocusCard() {
         <p className="font-mono text-xs font-medium tracking-widest text-primary">
           {"// Current Focus"}
         </p>
-        <h2 className="max-w-[16ch] text-xl leading-snug font-bold sm:text-2xl">
-          System Design & Web Development.
+        <h2 className="max-w-[20ch] text-xl leading-snug font-bold sm:text-2xl">
+          System Design, DevOps & Web Development.
         </h2>
       </div>
 

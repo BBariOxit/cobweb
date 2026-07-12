@@ -3,7 +3,8 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useScroll, useMotionValueEvent } from "motion/react";
+import { Laptop } from "lucide-react";
 
 import { navItems } from "@/config/site";
 import { cn } from "@/lib/utils";
@@ -26,9 +27,30 @@ const labelTransition = {
 export function AppNavbar() {
   const pathname = usePathname();
   const [hovered, setHovered] = React.useState<string | null>(null);
+  
+  const { scrollY } = useScroll();
+  const [hidden, setHidden] = React.useState(false);
+
+  useMotionValueEvent(scrollY, "change", (latest) => {
+    const previous = scrollY.getPrevious();
+    // Only hide if scrolled past 50px and scrolling down
+    if (previous !== undefined && latest > 50 && latest > previous) {
+      setHidden(true);
+    } else {
+      setHidden(false);
+    }
+  });
 
   return (
-    <header className="pointer-events-none sticky top-0 z-50 flex w-full items-center justify-center gap-2 px-4 pt-4 pb-2">
+    <motion.header
+      variants={{
+        visible: { y: 0 },
+        hidden: { y: "-100%" },
+      }}
+      animate={hidden ? "hidden" : "visible"}
+      transition={{ duration: 0.35, ease: "easeInOut" }}
+      className="pointer-events-none sticky top-0 z-50 flex w-full items-center justify-center gap-2 px-4 pt-4 pb-2"
+    >
       {/* Nav capsule */}
       <nav
         aria-label="Main"
@@ -94,6 +116,18 @@ export function AppNavbar() {
       <div className="pointer-events-auto rounded-full border border-border/60 bg-card/85 p-1.5 shadow-lg shadow-black/25 backdrop-blur-md">
         <ModeToggle className="size-10 rounded-full" />
       </div>
-    </header>
+
+      {/* Portfolio Button on top right */}
+      <div className="pointer-events-auto absolute right-4 top-4 hidden items-center rounded-full border border-border/60 bg-card/85 p-1.5 shadow-lg shadow-black/25 backdrop-blur-md sm:flex">
+        <Link
+          href="https://ptb.cobweb.id.vn/"
+          target="_blank"
+          className="flex h-10 items-center gap-2 rounded-full px-3 text-sm font-medium text-muted-foreground outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/60"
+        >
+          <Laptop className="size-[18px] shrink-0 text-primary" />
+          <span>macOS</span>
+        </Link>
+      </div>
+    </motion.header>
   );
 }
