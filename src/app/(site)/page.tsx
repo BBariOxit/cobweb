@@ -1,10 +1,10 @@
-import { ConnectCard } from "@/components/home/connect-card";
 import { CurrentFocusCard } from "@/components/home/current-focus-card";
 import { GithubContributionsCard } from "@/components/home/github-contributions-card";
 import { ProfileCodeCard } from "@/components/home/profile-code-card";
 import { Reveal } from "@/components/home/reveal";
 import { BlogSection } from "@/components/home/blog-section";
 import { QuickLinksSection } from "@/components/home/quick-links-section";
+import { DeepWorkCard } from "@/components/home/deep-work-card";
 
 export default function HomePage() {
   return (
@@ -20,7 +20,7 @@ export default function HomePage() {
             <CurrentFocusCard />
           </Reveal>
           <Reveal delay={0.15} className="min-w-0 h-full">
-            <ConnectCard />
+            <DeepWorkCard />
           </Reveal>
         </div>
 
