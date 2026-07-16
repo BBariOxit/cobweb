@@ -4,6 +4,7 @@ import { GithubContributionsCard } from "@/components/home/github-contributions-
 import { ProfileCodeCard } from "@/components/home/profile-code-card";
 import { Reveal } from "@/components/home/reveal";
 import { BlogSection } from "@/components/home/blog-section";
+import { QuickLinksSection } from "@/components/home/quick-links-section";
 
 export default function HomePage() {
   return (
@@ -39,6 +40,13 @@ export default function HomePage() {
       <section>
         <Reveal delay={0.3}>
           <BlogSection />
+        </Reveal>
+      </section>
+
+      {/* --- Ecosystem & Quick Links Section --- */}
+      <section>
+        <Reveal delay={0.35}>
+          <QuickLinksSection />
         </Reveal>
       </section>
     </div>
