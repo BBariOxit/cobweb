@@ -14,6 +14,7 @@ function GithubIcon(props: React.ComponentProps<"svg">) {
 }
 
 export type Project = {
+  slug: string;
   title: string;
   description: string;
   image: string;
@@ -25,7 +26,8 @@ export type Project = {
 
 export function ProjectCard({ project }: { project: Project }) {
   return (
-    <div
+    <Link
+      href={`/projects/${project.slug}`}
       className={cn(
         "group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition-all duration-500",
         "hover:border-primary/50 hover:shadow-lg hover:shadow-primary/5",
@@ -48,7 +50,7 @@ export function ProjectCard({ project }: { project: Project }) {
       <div className="flex min-w-0 flex-1 flex-col justify-between gap-4 p-5 sm:p-6">
         {/* Top: title + desc */}
         <div className="space-y-2">
-          <h3 className="text-lg font-bold leading-snug text-foreground transition-colors duration-300 group-hover:text-primary sm:text-xl">
+          <h3 className="text-lg font-bold leading-snug text-foreground transition-all duration-300 group-hover:translate-x-1 group-hover:text-primary sm:text-xl">
             {project.title}
           </h3>
           <p className="line-clamp-2 text-sm leading-relaxed text-muted-foreground">
@@ -61,7 +63,7 @@ export function ProjectCard({ project }: { project: Project }) {
           {project.techStack.map((tech) => (
             <span
               key={tech}
-              className="rounded-md border border-border bg-muted/50 px-2 py-0.5 font-mono text-[11px] font-medium text-muted-foreground transition-colors duration-300 group-hover:border-primary/30 group-hover:text-foreground"
+              className="rounded-md border border-border bg-muted/50 px-2 py-0.5 font-mono text-[11px] font-medium text-muted-foreground transition-all duration-300 group-hover:border-primary/30 group-hover:bg-primary/5 group-hover:text-foreground group-hover:shadow-[0_0_6px_rgba(var(--primary),0.15)]"
             >
               {tech}
             </span>
@@ -77,26 +79,28 @@ export function ProjectCard({ project }: { project: Project }) {
 
           <div className="flex items-center gap-1">
             {project.githubUrl && (
-              <Link
+              <a
                 href={project.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub Repository"
+                onClick={(e) => e.stopPropagation()}
                 className="flex size-8 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
               >
                 <GithubIcon className="size-4" />
-              </Link>
+              </a>
             )}
             {project.liveUrl && (
-              <Link
+              <a
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Live Demo"
+                onClick={(e) => e.stopPropagation()}
                 className="flex size-8 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-primary/10 hover:text-primary"
               >
                 <Globe className="size-4" />
-              </Link>
+              </a>
             )}
             {/* Arrow indicator on hover */}
             <div className="ml-1 flex size-8 items-center justify-center rounded-lg text-primary opacity-0 transition-all duration-300 group-hover:opacity-100">
@@ -105,6 +109,6 @@ export function ProjectCard({ project }: { project: Project }) {
           </div>
         </div>
       </div>
-    </div>
+    </Link>
   );
 }

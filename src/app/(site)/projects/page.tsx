@@ -7,6 +7,7 @@ export const metadata: Metadata = { title: "Projects" };
 // Demo data — will be fetched from MongoDB via Admin CRUD later
 const projects: Project[] = [
   {
+    slug: "whip",
     title: "Whip — Order Management",
     description:
       "Full-stack restaurant management system with real-time order tracking, table management, and admin dashboard.",
