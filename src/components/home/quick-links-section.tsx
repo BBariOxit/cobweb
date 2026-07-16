@@ -1,7 +1,10 @@
 "use client";
 
+import * as React from "react";
 import Link from "next/link";
-import { Monitor, BookOpen, Lock, Mail, ArrowUpRight } from "lucide-react";
+import { Monitor, BookOpen, Lock, Mail, Phone, Copy, ArrowUpRight } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
+import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 
 // --- Icons ---
@@ -67,6 +70,62 @@ function DockIcon({ href, icon, hoverColor, label }: { href: string; icon: React
       </div>
       <div className="size-6 sm:size-7">{icon}</div>
     </Link>
+  );
+}
+
+function CopyableDockIcon({ value, icon, hoverColor, label, toastMsg }: { value: string; icon: React.ReactNode; hoverColor: string; label: string; toastMsg: string }) {
+  const [hovered, setHovered] = React.useState(false);
+
+  return (
+    <div
+      className="relative flex items-center"
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+    >
+      {/* Main icon button */}
+      <button
+        type="button"
+        onClick={() => {
+          navigator.clipboard.writeText(value);
+          toast.success(toastMsg, { description: value });
+        }}
+        className={cn(
+          "group relative z-10 flex size-12 sm:size-14 items-center justify-center rounded-2xl bg-muted/50 text-muted-foreground transition-all duration-300 cursor-pointer",
+          "hover:-translate-y-2 hover:scale-110 hover:shadow-xl",
+          hoverColor
+        )}
+      >
+        <div className="pointer-events-none absolute -top-10 scale-50 rounded-md bg-foreground px-2.5 py-1 text-xs font-medium text-background opacity-0 transition-all duration-300 group-hover:scale-100 group-hover:opacity-100">
+          {label}
+        </div>
+        <div className="size-6 sm:size-7">{icon}</div>
+      </button>
+
+      {/* Expanding panel with value + copy */}
+      <AnimatePresence>
+        {hovered && (
+          <motion.div
+            initial={{ width: 0, opacity: 0 }}
+            animate={{ width: "auto", opacity: 1 }}
+            exit={{ width: 0, opacity: 0 }}
+            transition={{ type: "spring", stiffness: 400, damping: 35 }}
+            className="overflow-hidden"
+          >
+            <button
+              type="button"
+              onClick={() => {
+                navigator.clipboard.writeText(value);
+                toast.success(toastMsg, { description: value });
+              }}
+              className="ml-2 flex cursor-pointer items-center gap-2 whitespace-nowrap rounded-xl border border-border bg-card/80 px-3 py-2 text-xs font-medium text-muted-foreground backdrop-blur-sm transition-colors hover:border-primary/40 hover:text-foreground"
+            >
+              <span className="font-mono">{value}</span>
+              <Copy className="size-3.5 shrink-0 text-primary" />
+            </button>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
   );
 }
 
@@ -183,11 +242,19 @@ export function QuickLinksSection() {
             hoverColor="hover:bg-gradient-to-tr hover:from-[#f09433] hover:via-[#dc2743] hover:to-[#bc1888] hover:text-white hover:border-transparent" 
             label="Instagram" 
           />
-          <DockIcon 
-            href="mailto:phanbao2648@gmail.com" 
+          <CopyableDockIcon 
+            value="phanbao2648@gmail.com" 
             icon={<Mail/>} 
             hoverColor="hover:bg-[#EA4335] hover:text-white hover:border-[#EA4335]" 
-            label="Gmail" 
+            label="Gmail"
+            toastMsg="Email đã được copy!"
+          />
+          <CopyableDockIcon 
+            value="0389 xxx xxx" 
+            icon={<Phone/>} 
+            hoverColor="hover:bg-[#25D366] hover:text-white hover:border-[#25D366]" 
+            label="Phone"
+            toastMsg="SĐT đã được copy!"
           />
         </div>
       </div>
